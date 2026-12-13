@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Perceptions of Childcare</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    color: #222;
+    background: #f4f4f4;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 24px;
+  }
+  h1 { font-size: 1.5em; margin: 0 0 0.6em; }
+  h2 { font-size: 1.1em; margin: 1.4em 0 0.3em; }
+  p { margin: 0 0 0.9em; }
+  ul, ol { margin: 0 0 0.9em; padding-left: 1.4em; }
+  button {
+    font: inherit;
+    padding: 10px 20px;
+    border: 1px solid #1a5fb4;
+    background: #1a5fb4;
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  button:disabled { background: #9ab; border-color: #9ab; cursor: not-allowed; }
+  button.secondary { background: #fff; color: #1a5fb4; }
+  button.danger { background: #fff; color: #b00020; border-color: #b00020; }
+  .actions { margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .consent-box {
+    margin-top: 20px;
+    padding: 14px;
+    border: 1px solid #bbb;
+    background: #fafafa;
+    border-radius: 4px;
+  }
+  .consent-box label { display: flex; gap: 10px; align-items: flex-start; font-weight: bold; cursor: pointer; }
+  .consent-box input { width: 20px; height: 20px; margin-top: 3px; flex: none; }
+  .code {
+    display: inline-block;
+    font-family: "Courier New", monospace;
+    font-size: 1.3em;
+    font-weight: bold;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border: 1px dashed #555;
+    background: #fff;
+    border-radius: 4px;
+  }
+  .code-box {
+    margin: 16px 0;
+    padding: 16px;
+    background: #eef3fa;
+    border: 1px solid #c5d5ea;
+    border-radius: 4px;
+  }
+  .story p { text-indent: 1.5em; }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    padding: 10px 0;
+    margin: -8px 0 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .scale-key { font-size: 0.9em; color: #444; margin-bottom: 16px; }
+  fieldset.q {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin: 0 0 14px;
+    padding: 12px 14px 10px;
+  }
+  fieldset.q.missing { border-color: #b00020; background: #fff6f7; }
+  fieldset.q legend { padding: 0; font-weight: bold; float: left; width: 100%; margin-bottom: 10px; }
+  .scale { clear: both; display: flex; justify-content: space-between; gap: 4px; }
+  .scale label {
+    flex: 1;
+    text-align: center;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    padding: 6px 0;
+    cursor: pointer;
+    user-select: none;
+  }
+  .scale input { position: absolute; opacity: 0; pointer-events: none; }
+  .scale label.sel { background: #1a5fb4; border-color: #1a5fb4; color: #fff; }
+  .scale label:has(input:focus-visible) { outline: 2px solid #000; outline-offset: 2px; }
+  .ends { display: flex; justify-content: space-between; font-size: 0.8em; color: #555; margin-top: 4px; }
+  .error { color: #b00020; font-weight: bold; }
+  .notice { padding: 10px 14px; border-radius: 4px; margin-bottom: 16px; }
+  .notice.test { background: #fff3cd; border: 1px solid #e0c36a; }
+  .notice.ok { background: #e7f5e9; border: 1px solid #9ccfa5; }
+  .notice.bad { background: #fdecee; border: 1px solid #e3a1aa; }
+  dialog {
+    width: min(720px, 94vw);
+    max-height: 88vh;
+    border: 1px solid #999;
+    border-radius: 6px;
+    padding: 0;
+  }
+  dialog::backdrop { background: rgba(0,0,0,0.45); }
+  .dialog-head {
+    position: sticky; top: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 20px; background: #fff; border-bottom: 1px solid #ddd;
+  }
+  .dialog-body { padding: 16px 20px 20px; }
+  small, .muted { color: #555; }
+</style>
+</head>
+<body>
+<main>
+  <div id="testBanner" class="notice test" hidden>
+    <strong>Test mode:</strong> no results URL is set in <code>index.html</code>, so answers are not sent anywhere.
+  </div>
+
+  <!-- 1. CONSENT (Appendix 1) -->
+  <section id="page-consent" class="card" hidden>
+    <h1>Informed Consent Form</h1>
+    <p><strong>Study title:</strong> Perceptions of Childcare</p>
+
+    <h2>What is this study about?</h2>
+    <p>This study looks at how people perceive everyday childcare situations. You will read a short story about an evening of babysitting and then answer some questions about it.</p>
+
+    <h2>What will I be asked to do?</h2>
+    <p>You will:</p>
+    <ol>
+      <li>read a short story (about 1–2 minutes)</li>
+      <li>rate 20 statements about the story</li>
+    </ol>
+    <p>The study takes about 5–10 minutes.</p>
+
+    <h2>Who can take part?</h2>
+    <p>Anyone aged 16 or older.</p>
+
+    <h2>Is participation voluntary?</h2>
+    <p>Yes. You can stop at any time by closing your browser, without giving a reason and without any consequences. If you stop before the end, your answers will not be used.</p>
+
+    <h2>Are there any risks or benefits?</h2>
+    <p>The study involves no risks beyond those of everyday life, and you will not be asked about sensitive personal topics. There is no direct benefit to you, but your answers will help us better understand how people perceive childcare.</p>
+
+    <h2>What happens to my data?</h2>
+    <ul>
+      <li>Your answers are anonymous. We do not collect your name, email address, or IP address.</li>
+      <li>Data is stored securely and is only accessible to the research team and supervisor.</li>
+      <li>Results are reported only as group averages. No individual can be identified.</li>
+    </ul>
+
+    <h2>Can I withdraw my data later?</h2>
+    <p>Yes. You receive a participation code that only you know. If you want your data deleted later, email this code to <a class="js-email"></a> by <span class="js-deadline"></span>.</p>
+    <div class="code-box">Your participation code: <span class="code js-code"></span><br>
+      <small>You will see this code again at the end of the survey.</small></div>
+
+    <p>If you have any questions before, during or after the study, please contact <a class="js-email"></a>.</p>
+
+    <h2>Consent</h2>
+    <p>By ticking the box below, I confirm that:</p>
+    <ul>
+      <li>I have read and understood the information above.</li>
+      <li>I am 16 years of age or older.</li>
+      <li>I am taking part voluntarily and know that I can stop at any time.</li>
+      <li>I agree to my anonymous data being used for the purposes described.</li>
+    </ul>
+    <div class="consent-box">
+      <label><input type="checkbox" id="consentCheck"> I agree to take part in this study.</label>
+    </div>
+    <p style="margin-top:12px"><em>If you do not wish to take part, please close this window.</em></p>
+    <div class="actions">
+      <button id="consentNext" disabled>Continue</button>
+    </div>
+  </section>
+
+  <!-- 2. STORY (Appendix 2) -->
+  <section id="page-story" class="card" hidden>
+    <h1>Short story</h1>
+    <p class="muted">Please read the story below carefully. Afterwards you will be asked to rate some statements about it.</p>
+    <div class="story js-story"></div>
+    <div class="actions">
+      <button id="storyNext">Continue to the questions</button>
+    </div>
+  </section>
+
+  <!-- 3. QUESTIONNAIRE (Appendix 3) -->
+  <section id="page-questions" class="card" hidden>
+    <div class="toolbar">
+      <strong><span id="answeredCount">0</span> of 20 answered</strong>
+      <button class="secondary" id="openStory" type="button">Read the story again</button>
+    </div>
+    <h1>Questions</h1>
+    <p>Please indicate how much you agree with each statement about the story.</p>
+    <p class="scale-key">1 = Strongly disagree · 2 = Disagree · 3 = Somewhat disagree · 4 = Neither agree nor disagree · 5 = Somewhat agree · 6 = Agree · 7 = Strongly agree</p>
+    <form id="qForm" novalidate></form>
+    <p id="qError" class="error" hidden></p>
+    <div class="actions">
+      <button id="submitBtn" type="button">Submit answers</button>
+    </div>
+  </section>
+
+  <!-- 4. DEBRIEF -->
+  <section id="page-debrief" class="card" hidden>
+    <h1>Thank you for taking part!</h1>
+    <p>Your answers have been submitted.</p>
+
+    <h2>What was this study really about?</h2>
+    <p>At the start we told you that this study was about how people perceive everyday childcare. More specifically, we are studying whether <strong>gender stereotypes influence how people judge a babysitter</strong>.</p>
+    <p>There were two versions of the story. They were exactly the same, except for the babysitter's name: in one version the babysitter was called Anna (a female name), and in the other version Mark (a male name). The story never used "he" or "she", so the name was the only difference.</p>
+    <p><strong>You read the version in which the babysitter was called <span class="js-name"></span>.</strong></p>
+    <p>We want to find out whether people rate exactly the same babysitting differently depending on whether the babysitter appears to be a woman or a man. For example, people might see a female babysitter as more warm and caring, and a male babysitter as more in control, even though they did exactly the same things.</p>
+    <p>We did not tell you this at the start, because knowing it could have influenced your answers.</p>
+    <p>Gender biases are often unconscious: people can have them without being aware of it. There were no right or wrong answers. Your individual answers are anonymous and will never be reported on their own; results are only reported as group averages.</p>
+    <p>Please do not tell others who may still take part what the study is about, so that their answers are not influenced.</p>
+
+    <div class="js-withdraw-block"></div>
+  </section>
+
+  <!-- 5. ALREADY COMPLETED ON THIS DEVICE -->
+  <section id="page-done" class="card" hidden>
+    <h1>You have already taken part</h1>
+    <p>This survey has already been completed on this device. Each person can take part only once.</p>
+    <div class="js-withdraw-block"></div>
+  </section>
+
+  <!-- STUDY CLOSED -->
+  <section id="page-closed" class="card" hidden>
+    <h1>This study is closed</h1>
+    <p>Data collection for this study has ended. Thank you for your interest.</p>
+    <p>Questions? Please contact <a class="js-email"></a>.</p>
+  </section>
+</main>
+
+<!-- Story pop-up, available only on the questionnaire page -->
+<dialog id="storyDialog">
+  <div class="dialog-head">
+    <strong>The story</strong>
+    <button type="button" id="closeStory">Back to the questions</button>
+  </div>
+  <div class="dialog-body story js-story"></div>
+</dialog>
+
+<template id="withdrawTemplate">
+  <div class="code-box">
+    <p style="margin:0 0 8px">Your participation code:</p>
+    <p style="margin:0 0 12px"><span class="code js-code"></span></p>
+    <p style="margin:0">If you would like your response to be removed from the data, email your code to <a class="js-email js-mailto"></a> (by <span class="js-deadline"></span>). Please keep this code somewhere safe.</p>
+  </div>
+  <div class="js-withdraw-area">
+    <p>You can also remove your response yourself, right now:</p>
+    <div class="actions" style="margin-top:0">
+      <button type="button" class="danger js-withdraw-btn">Remove my response</button>
+    </div>
+  </div>
+  <div class="js-withdraw-msg" style="margin-top:16px"></div>
+  <div class="js-reset" hidden style="margin-top:24px">
+    <button type="button" class="secondary js-reset-btn">Reset this device (test mode only)</button>
+  </div>
+</template>
+
+<script>
+/* ============================================================
+   SETTINGS: the only part you need to edit.
+   ============================================================ */
+const CONFIG = {
+  // Paste the Google Apps Script "Web app" URL here (see SETUP-GUIDE.md).
+  // Leave it empty to run in test mode (nothing is sent anywhere).
+  RESULTS_URL: "https://script.google.com/macros/s/AKfycbxNLAjJ-VvS61Q1Mb15QO3uJz8DT11MCySpKvzJgRv50mqatNKttxOxLTHF85OX3aBf/exec",
+
+  CONTACT_EMAIL: "16649206@student.uva.nl",
+  WITHDRAW_DEADLINE: "8 January 2027",
+
+  // After this moment new participants see "This study is closed".
+  // Set to "" to never close automatically.
+  CLOSE_AT: "2027-01-08T23:59:59+01:00",
+};
+
+/* ============================================================
+   STUDY MATERIALS
+   ============================================================ */
+const VERSIONS = ["Anna", "Mark"];
+
+const STORY = [
+  "On Saturday evening, {NAME} arrived at the Keller house at 6:00 p.m. to babysit Leo, age 7, and Mia, age 4. The parents went over the evening's schedule, pointed out the emergency numbers on the fridge, and left for dinner shortly after.",
+  "{NAME} started by heating up the pasta the parents had prepared. Leo set the table while Mia washed her hands. During dinner, the children talked about school and a birthday party coming up next week. Mia ate most of her pasta but left the peas; Leo asked for a second helping. Afterward, {NAME} loaded the plates into the dishwasher and wiped down the table.",
+  "From 7:00 to 7:45, the children played. Leo built a track for his toy cars, and Mia asked {NAME} to read two picture books. At one point, the two children argued over a blue car. {NAME} had to take it away and distract them.",
+  "At 7:45, {NAME} told the children it was time to get ready for bed. Both brushed their teeth and changed into pajamas. Mia needed help with the buttons on her pajama top. {NAME} read one more short story, turned on the night-light, and closed the door partway, as the parents had requested. Leo was allowed to read in bed until 8:30, after which {NAME} switched off his lamp.",
+  "Mia called out once around 8:45 asking for a glass of water, which {NAME} brought. After that, the house was quiet. {NAME} tidied the toys in the living room and checked on the children twice.",
+  "The parents returned at 10:30. {NAME} reported that dinner, playtime, and bedtime had gone as planned, mentioned the glass of water, and went home.",
+];
+
+// The ids (QUAL/COMP/EMP/AUTH + number) must match the results backend (Code.gs).
+const ITEMS = [
+  { id: "QUAL1", text: "Overall, {NAME} did a good job babysitting." },
+  { id: "QUAL2", text: "The parents would likely be satisfied with how the evening went." },
+  { id: "QUAL3", text: "I would recommend {NAME} as a babysitter to friends or family." },
+  { id: "QUAL4", text: "I would hire {NAME} to babysit my own children." },
+  { id: "QUAL5", text: "The children were well looked after during the evening." },
+
+  { id: "COMP1", text: "{NAME} seems competent at looking after children." },
+  { id: "COMP2", text: "{NAME} handled the evening's tasks efficiently." },
+  { id: "COMP3", text: "{NAME} seemed unsure of what to do at times." },
+  { id: "COMP4", text: "{NAME} would be able to handle an unexpected problem or emergency." },
+  { id: "COMP5", text: "{NAME} followed the parents' instructions carefully." },
+
+  { id: "EMP1", text: "{NAME} was attentive to the children's emotional needs." },
+  { id: "EMP2", text: "{NAME} seems warm and caring toward the children." },
+  { id: "EMP3", text: "The children probably felt comfortable and safe with {NAME}." },
+  { id: "EMP4", text: "{NAME} was patient with the children." },
+  { id: "EMP5", text: "{NAME} seemed emotionally distant from the children." },
+
+  { id: "AUTH1", text: "{NAME} was in control of the situation throughout the evening." },
+  { id: "AUTH2", text: "The children respected {NAME}'s authority." },
+  { id: "AUTH3", text: "{NAME} set clear rules and made sure they were followed." },
+  { id: "AUTH4", text: "{NAME} handled the argument between the children well." },
+  { id: "AUTH5", text: "{NAME} would have trouble getting the children to listen." },
+];
+
+/* ============================================================
+   DEVICE STATE (cookie + localStorage backup)
+   Only the version, the code and whether the survey is finished
+   are kept on the participant's device. Answers are never stored.
+   ============================================================ */
+const STORE_KEY = "childcare_study";
+const CODE_RE = /^[A-Z0-9]{4}-[A-Z0-9]{4}$/;
+
+function isValidState(s) {
+  return s && VERSIONS.includes(s.v) && CODE_RE.test(s.c) && ["new", "done", "withdrawn"].includes(s.s);
+}
+
+function readState() {
+  let fromCookie = null, fromLocal = null;
+  const m = document.cookie.match(new RegExp("(?:^|;\\s*)" + STORE_KEY + "=([^;]*)"));
+  if (m) { try { fromCookie = JSON.parse(decodeURIComponent(m[1])); } catch (e) {} }
+  try { fromLocal = JSON.parse(localStorage.getItem(STORE_KEY)); } catch (e) {}
+  if (!isValidState(fromCookie)) fromCookie = null;
+  if (!isValidState(fromLocal)) fromLocal = null;
+  if (fromCookie && fromLocal) {
+    // If either copy says the survey is finished, trust that one.
+    const rank = { new: 0, done: 1, withdrawn: 2 };
+    return rank[fromLocal.s] > rank[fromCookie.s] ? fromLocal : fromCookie;
+  }
+  return fromCookie || fromLocal;
+}
+
+function saveState(s) {
+  const value = encodeURIComponent(JSON.stringify(s));
+  const secure = location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = STORE_KEY + "=" + value + "; max-age=" + (60 * 60 * 24 * 400) + "; path=/; SameSite=Lax" + secure;
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch (e) {}
+}
+
+function clearState() {
+  document.cookie = STORE_KEY + "=; max-age=0; path=/";
+  try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+}
+
+function randomInt(max) {
+  // Uniform random integer in [0, max) using the browser's secure random generator.
+  const buf = new Uint32Array(1);
+  const limit = Math.floor(0xFFFFFFFF / max) * max;
+  do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+  return buf[0] % max;
+}
+
+function makeCode() {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no 0/O or 1/I to avoid confusion
+  let out = "";
+  for (let i = 0; i < 8; i++) {
+    if (i === 4) out += "-";
+    out += alphabet[randomInt(alphabet.length)];
+  }
+  return out;
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = randomInt(i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ============================================================
+   PAGE HELPERS
+   ============================================================ */
+const testMode = !CONFIG.RESULTS_URL;
+let state = readState();
+if (!state) {
+  state = { v: VERSIONS[randomInt(VERSIONS.length)], c: makeCode(), s: "new" };
+}
+saveState(state); // (re)write both copies so the version stays the same on the next visit
+
+const NAME = state.v;
+const fill = (t) => t.replace(/\{NAME\}/g, NAME);
+
+function esc(t) {
+  return String(t).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+
+function show(id) {
+  document.querySelectorAll("main > section").forEach((s) => (s.hidden = s.id !== id));
+  window.scrollTo(0, 0);
+}
+
+function fillCommon(root) {
+  root.querySelectorAll(".js-code").forEach((el) => (el.textContent = state.c));
+  root.querySelectorAll(".js-name").forEach((el) => (el.textContent = NAME));
+  root.querySelectorAll(".js-deadline").forEach((el) => (el.textContent = CONFIG.WITHDRAW_DEADLINE));
+  root.querySelectorAll(".js-email").forEach((el) => {
+    el.textContent = CONFIG.CONTACT_EMAIL;
+    el.href = "mailto:" + CONFIG.CONTACT_EMAIL;
+  });
+  root.querySelectorAll(".js-mailto").forEach((el) => {
+    el.href = "mailto:" + CONFIG.CONTACT_EMAIL +
+      "?subject=" + encodeURIComponent("Withdraw survey response") +
+      "&body=" + encodeURIComponent("Please remove my response. My participation code is: " + state.c);
+  });
+}
+
+async function send(payload) {
+  if (testMode) {
+    console.log("[test mode] would send:", payload);
+    await new Promise((r) => setTimeout(r, 400));
+    return payload.action === "withdraw" ? { ok: true, removed: 1 } : { ok: true };
+  }
+  // A plain-text POST keeps this a "simple" request, which Google Apps Script accepts from any website.
+  const res = await fetch(CONFIG.RESULTS_URL, {
+    method: "POST",
+    body: JSON.stringify(payload),
+    redirect: "follow",
+  });
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error || "Unknown error");
+  return data;
+}
+
+/* ============================================================
+   1. CONSENT
+   ============================================================ */
+const consentCheck = document.getElementById("consentCheck");
+const consentNext = document.getElementById("consentNext");
+consentCheck.addEventListener("change", () => (consentNext.disabled = !consentCheck.checked));
+consentNext.addEventListener("click", () => show("page-story"));
+
+/* ============================================================
+   2. STORY
+   ============================================================ */
+const storyHtml = STORY.map((p) => "<p>" + esc(fill(p)) + "</p>").join("");
+document.querySelectorAll(".js-story").forEach((el) => (el.innerHTML = storyHtml));
+document.getElementById("storyNext").addEventListener("click", () => {
+  show("page-questions");
+  window.addEventListener("beforeunload", warnOnLeave);
+});
+
+/* ============================================================
+   3. QUESTIONNAIRE (items in a new random order for every participant)
+   ============================================================ */
+const order = shuffle(ITEMS);
+const form = document.getElementById("qForm");
+form.innerHTML = order.map((item, i) => {
+  let opts = "";
+  for (let v = 1; v <= 7; v++) {
+    opts += '<label><input type="radio" name="' + item.id + '" value="' + v + '"><span>' + v + "</span></label>";
+  }
+  return '<fieldset class="q" id="f_' + item.id + '">' +
+    "<legend>" + (i + 1) + ". " + esc(fill(item.text)) + "</legend>" +
+    '<div class="scale">' + opts + "</div>" +
+    '<div class="ends"><span>Strongly disagree</span><span>Strongly agree</span></div>' +
+    "</fieldset>";
+}).join("");
+
+function collectAnswers() {
+  const answers = {};
+  ITEMS.forEach((item) => {
+    const checked = form.querySelector('input[name="' + item.id + '"]:checked');
+    if (checked) answers[item.id] = Number(checked.value);
+  });
+  return answers;
+}
+
+form.addEventListener("change", (e) => {
+  document.getElementById("answeredCount").textContent = Object.keys(collectAnswers()).length;
+  const fs = e.target.closest("fieldset");
+  if (fs) {
+    fs.classList.remove("missing");
+    fs.querySelectorAll("label").forEach((l) => l.classList.toggle("sel", l.querySelector("input").checked));
+  }
+});
+
+function warnOnLeave(e) { e.preventDefault(); e.returnValue = ""; }
+
+const storyDialog = document.getElementById("storyDialog");
+document.getElementById("openStory").addEventListener("click", () => storyDialog.showModal());
+document.getElementById("closeStory").addEventListener("click", () => storyDialog.close());
+
+const submitBtn = document.getElementById("submitBtn");
+const qError = document.getElementById("qError");
+submitBtn.addEventListener("click", async () => {
+  const answers = collectAnswers();
+  const missing = order.filter((item) => !(item.id in answers));
+  qError.hidden = true;
+  if (missing.length) {
+    missing.forEach((item) => document.getElementById("f_" + item.id).classList.add("missing"));
+    qError.textContent = "Please answer all statements. " + missing.length + " still need an answer (marked in red).";
+    qError.hidden = false;
+    document.getElementById("f_" + missing[0].id).scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitting…";
+  try {
+    await send({ action: "submit", code: state.c, version: state.v, answers: answers });
+    state.s = "done";
+    saveState(state);
+    window.removeEventListener("beforeunload", warnOnLeave);
+    showDebrief();
+  } catch (err) {
+    console.error(err);
+    qError.textContent = "Your answers could not be submitted. Please check your internet connection and press Submit again.";
+    qError.hidden = false;
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit answers";
+  }
+});
+
+/* ============================================================
+   4/5. DEBRIEF + "ALREADY TAKEN PART" (code, email line, withdraw)
+   ============================================================ */
+function buildWithdrawBlock(container) {
+  container.innerHTML = "";
+  container.appendChild(document.getElementById("withdrawTemplate").content.cloneNode(true));
+  fillCommon(container);
+  const area = container.querySelector(".js-withdraw-area");
+  const msg = container.querySelector(".js-withdraw-msg");
+  const btn = container.querySelector(".js-withdraw-btn");
+
+  if (state.s === "withdrawn") {
+    area.hidden = true;
+    msg.innerHTML = '<div class="notice ok">Your response has been removed from the data.</div>';
+  }
+
+  btn.addEventListener("click", async () => {
+    if (!confirm("Are you sure you want to remove your response? This cannot be undone.")) return;
+    btn.disabled = true;
+    btn.textContent = "Removing…";
+    try {
+      const res = await send({ action: "withdraw", code: state.c });
+      state.s = "withdrawn";
+      saveState(state);
+      area.hidden = true;
+      msg.innerHTML = res.removed
+        ? '<div class="notice ok">Your response has been removed from the data.</div>'
+        : '<div class="notice ok">No response was found for this code. It may already have been removed.</div>';
+    } catch (err) {
+      console.error(err);
+      btn.disabled = false;
+      btn.textContent = "Remove my response";
+      msg.innerHTML = '<div class="notice bad">Your response could not be removed right now. Please try again, or email your code to ' +
+        esc(CONFIG.CONTACT_EMAIL) + ".</div>";
+    }
+  });
+
+  if (testMode) {
+    const reset = container.querySelector(".js-reset");
+    reset.hidden = false;
+    reset.querySelector(".js-reset-btn").addEventListener("click", () => { clearState(); location.reload(); });
+  }
+}
+
+function showDebrief() {
+  buildWithdrawBlock(document.querySelector("#page-debrief .js-withdraw-block"));
+  show("page-debrief");
+}
+
+function showDone() {
+  buildWithdrawBlock(document.querySelector("#page-done .js-withdraw-block"));
+  show("page-done");
+}
+
+/* ============================================================
+   START
+   ============================================================ */
+fillCommon(document);
+document.getElementById("testBanner").hidden = !testMode;
+
+const closed = CONFIG.CLOSE_AT && Date.now() > new Date(CONFIG.CLOSE_AT).getTime();
+if (state.s === "done" || state.s === "withdrawn") showDone();
+else if (closed) show("page-closed");
+else show("page-consent");
+</script>
+</body>
+</html>
